@@ -1,0 +1,375 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+  <title>Patanjali Ayurved — Final Frontend Redesign (Hackathon)</title>
+  <meta name="description" content="Frontend-only modern redesign mockup for PatanjaliAyurved.net — responsive, accessible, performance-minded." />  <!-- Bootstrap 5 -->  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Swiper (carousel) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />  <style>
+    :root{--brand:#095024;--accent:#8FBF87;--muted:#FBFBF8;--card:#ffffff}
+    html,body{height:100%}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial; background:var(--muted);color:#222;margin:0}
+    a{color:var(--brand)}
+    .skip-link{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden}
+    .skip-link:focus{left:10px;top:10px;width:auto;height:auto;background:#fff;padding:8px;border-radius:4px;z-index:9999}
+    .sticky-header{position:sticky;top:0;z-index:1030;background:#fff;border-bottom:1px solid #eee}
+    .logo img{height:48px}
+    .search-input{min-width:340px}
+    @media(max-width:768px){.search-input{min-width:unset}}
+
+    .hero{padding:48px 0;background:linear-gradient(180deg, rgba(24,108,56,0.04), rgba(255,255,255,0));}
+    .hero-card{border-radius:12px;background:var(--card);box-shadow:0 8px 30px rgba(20,20,20,0.06);overflow:hidden}
+    .hero-img{background-image:url('main.jpg');background-size:cover;background-position:center;height:320px}
+
+    .product-card{background:var(--card);border-radius:10px;padding:12px;box-shadow:0 4px 14px rgba(0,0,0,0.04);height:100%;display:flex;flex-direction:column}
+    .product-card img{height:140px;object-fit:contain}
+    .price{font-weight:700;color:var(--brand)}
+    .badge-offer{background:#ffe9e0;color:#b02a16}
+
+    .trust-badges img{height:46px;margin-right:16px}
+
+    footer{background:#fff;padding:36px 0;border-top:1px solid #eee}
+
+    /* Compact category list for desktop */
+    .category-list li{padding:8px 0;border-bottom:1px solid #f0f0f0}
+
+    /* subtle focus outlines for accessibility */
+    a:focus,button:focus,input:focus{outline:3px solid rgba(24,108,56,0.15);outline-offset:2px}
+  </style></head>
+<body>
+  <a href="#maincontent" class="skip-link">Skip to main content</a>  <header class="sticky-header">
+    <div class="container py-2">
+      <div class="d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center">
+          <a class="logo me-3" href="/" aria-label="Patanjali home">
+            <img src="https://www.patanjaliayurved.net/media/images/logo.svg" alt="Patanjali logo">
+          </a>
+          <nav class="d-none d-md-block" aria-label="Primary">
+            <ul class="list-unstyled d-flex mb-0">
+              <li class="me-3"><a href="#best-sellers">Best Sellers</a></li>
+              <li class="me-3"><a href="#new-arrivals">New Arrivals</a></li>
+              <li class="me-3"><a href="#offers">Offers</a></li>
+              <li class="me-3"><a href="#about">About</a></li>
+            </ul>
+          </nav>
+        </div><div class="flex-fill px-3 d-none d-md-block">
+      <form role="search" class="w-100" onsubmit="event.preventDefault();simulateSearch();">
+        <div class="input-group">
+          <input id="q" class="form-control search-input" type="search" placeholder="Search products, e.g. Honey 500g" aria-label="Search products" list="suggestions">
+          <datalist id="suggestions">
+            <option value="Honey 500g">
+            <option value="Amla Juice 1L">
+            <option value="Dant Kanti Toothpaste">
+            <option value="Chyawanprash">
+          </datalist>
+          <button class="btn" style="background:var(--brand);color:#fff" type="submit">Search</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="d-flex align-items-center">
+      <button class="btn btn-sm btn-outline-secondary me-2" aria-label="Account"><i class="fa-solid fa-user"></i></button>
+      <button class="btn btn-sm btn-outline-secondary me-2" aria-label="Wishlist"><i class="fa-solid fa-heart"></i> <span class="ms-1">0</span></button>
+      <button class="btn btn-sm" style="background:var(--brand);color:#fff" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i> <span class="ms-1 cart-count">0</span></button>
+    </div>
+  </div>
+
+  <div class="bg-white border-top">
+    <div class="d-flex align-items-center py-2">
+      <div class="dropdown me-3">
+        <button class="btn btn-light dropdown-toggle" id="catDrop" data-bs-toggle="dropdown" aria-expanded="false">Shop by Category</button>
+        <ul class="dropdown-menu p-3" aria-labelledby="catDrop" style="min-width:260px;">
+          <li><a class="dropdown-item" href="/category/natural-food-products/2">Natural Food Products</a></li>
+          <li><a class="dropdown-item" href="/category/ayurvedic-medicine/4">Ayurvedic Medicine</a></li>
+          <li><a class="dropdown-item" href="/category/natural-personal-care/8">Personal Care</a></li>
+          <li><a class="dropdown-item" href="/category/herbal-home-care/6">Home Care</a></li>
+          <li><a class="dropdown-item" href="/category/patanjali-publication/9">Publications</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="/category/all">View all categories</a></li>
+        </ul>
+      </div>
+      <div class="ms-auto small text-muted">Free Shipping on orders ₹500+ • Secure payments • Easy returns</div>
+    </div>
+  </div>
+</div>
+
+  </header>  <main id="maincontent">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-card row g-0 align-items-stretch">
+          <div class="col-md-6 hero-img d-none d-md-block" role="img" aria-label="Herbal products and nature"></div>
+          <div class="col-md-6 p-4">
+            <h1 id="hero-heading" style="color:var(--brand);">Bringing Nature's Goodness to Your Home</h1>
+            <p class="lead">Authentic Ayurvedic & natural products — food, medicines, personal care and more. Trusted since decades.</p>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <a href="#best-sellers" class="btn btn-lg" style="background:var(--brand);color:#fff">Shop Best Sellers</a>
+              <a href="#about" class="btn btn-outline-secondary btn-lg">Our Story</a>
+            </div>
+            <ul class="mt-4 small">
+              <li>GMP certified products</li>
+              <li>Quality-checked sourcing & testing</li>
+              <li>Fast delivery & secure checkout</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section><div class="container py-5">
+  <div class="row">
+    <!-- Filters (left column) -->
+    <aside class="col-lg-3 mb-4" aria-label="Filters">
+      <div class="bg-white p-3 rounded">
+        <h6>Filters</h6>
+        <div class="mb-3">
+          <label class="form-label">Category</label>
+          <select class="form-select" aria-label="Filter by category" id="filter-category">
+            <option value="all">All</option>
+            <option value="food">Food</option>
+            <option value="medicine">Medicine</option>
+            <option value="personal-care">Personal Care</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Price</label>
+          <div class="d-flex gap-2">
+            <input type="number" class="form-control form-control-sm" id="min-price" placeholder="Min">
+            <input type="number" class="form-control form-control-sm" id="max-price" placeholder="Max">
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Sort by</label>
+          <select class="form-select" id="sort-by">
+            <option value="popular">Popular</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+        <div class="d-grid">
+          <button class="btn btn-outline-success" id="apply-filters">Apply</button>
+        </div>
+      </div>
+
+      <div class="mt-3 p-3 bg-white rounded">
+        <h6>Trust & Certifications</h6>
+        <div class="d-flex align-items-center trust-badges mt-2">
+          <img src="https://www.patanjaliayurved.net/media/images/gmp-badge.png" alt="GMP badge" onerror="this.style.display='none'">
+          <div>
+            <div class="small"><strong>GMP Certified</strong></div>
+            <div class="small text-muted">Quality assured products</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Products (right column) -->
+    <section class="col-lg-9">
+      <!-- Carousel: Best Sellers -->
+      <div id="best-sellers" class="mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h3 class="mb-0">Best Sellers</h3>
+          <a href="/category/best-sellers" class="small">View all</a>
+        </div>
+        <div class="swiper mySwiper mb-3" aria-label="Best seller products carousel">
+          <div class="swiper-wrapper">
+            <!-- slides -->
+            <div class="swiper-slide">
+              <div class="product-card text-center p-3">
+                <img loading="lazy" src="hair oil.jpg" alt="hair Oil 200ml">
+                <h6 class="mt-2">Patanjali hair Oil 200ml</h6>
+                <div class="price">₹199 <small class="text-muted"><del>₹249</del></small></div>
+                <div class="mt-auto">
+                  <button class="btn btn-sm btn-success add-cart">Add to cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="product-card text-center p-3">
+                <img loading="lazy" src="aloe.jpg" alt="Aloe Vera gel">
+                <h6 class="mt-2">Aloe vera gel</h6>
+                <div class="price">₹100</div>
+                <div class="mt-auto"><button class="btn btn-sm btn-success add-cart">Add to cart</button></div>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="product-card text-center p-3">
+                <img loading="lazy" src="mendi.jpg" alt="Herbal Mehandi">
+                <h6 class="mt-2">Herbal Mehandi</h6>
+                <div class="price">₹560</div>
+                <div class="mt-auto"><button class="btn btn-sm btn-success add-cart">Add to cart</button></div>
+              </div>
+            </div>
+
+          </div>
+          <!-- Add pagination and arrows -->
+          <div class="swiper-pagination"></div>
+          <div class="swiper-button-next" aria-hidden="true"></div>
+          <div class="swiper-button-prev" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="row g-3" aria-live="polite">
+        <!-- Example cards (in real build these would be rendered from backend) -->
+        <div class="col-6 col-md-4 col-lg-3">
+          <article class="product-card d-flex flex-column" data-category="food" data-price="199">
+            <img loading="lazy" src="honey.jpg" alt="Honey 500g">
+            <h6 class="mt-2">Patanjali Honey 500g</h6>
+            <div class="price">₹199</div>
+            <div class="mt-auto d-grid gap-2">
+              <button class="btn btn-sm btn-outline-success add-cart">Add to cart</button>
+              <a href="#" class="small text-muted text-center">View details</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <article class="product-card d-flex flex-column" data-category="food" data-price="299">
+            <img loading="lazy" src="amla.jpg" alt="Amla Juice 1L">
+            <h6 class="mt-2">Amla Juice 1L</h6>
+            <div class="price">₹299</div>
+            <div class="mt-auto d-grid gap-2">
+              <button class="btn btn-sm btn-outline-success add-cart">Add to cart</button>
+              <a href="#" class="small text-muted text-center">View details</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <article class="product-card d-flex flex-column" data-category="medicine" data-price="349">
+            <img loading="lazy" src="chyawanpras.jpg" alt="Chyawanprash">
+            <h6 class="mt-2">Divya Chyawanprash</h6>
+            <div class="price">₹349</div>
+            <div class="mt-auto d-grid gap-2">
+              <button class="btn btn-sm btn-outline-success add-cart">Add to cart</button>
+              <a href="#" class="small text-muted text-center">View details</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <article class="product-card d-flex flex-column" data-category="personal-care" data-price="89">
+            <img loading="lazy" src="toothpaste.jpg" alt="Herbal Toothpaste">
+            <h6 class="mt-2">Herbal Toothpaste</h6>
+            <div class="price">₹89</div>
+            <div class="mt-auto d-grid gap-2">
+              <button class="btn btn-sm btn-outline-success add-cart">Add to cart</button>
+              <a href="#" class="small text-muted text-center">View details</a>
+            </div>
+          </article>
+        </div>
+
+      </div>
+
+      <!-- Testimonials & Story -->
+      <div class="mt-4 bg-white p-3 rounded">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <h4 id="about">Our Story</h4>
+            <p class="small text-muted">Patanjali brings Ayurveda's time-tested wisdom to modern homes. We follow strict sourcing and quality processes to ensure authenticity and safety.</p>
+            <a href="/about-us" class="btn btn-outline-primary btn-sm">Read more</a>
+          </div>
+          <div class="col-md-6">
+            <h5>Customer Reviews</h5>
+            <div class="small">"Products are genuine and delivery was fast." — Ravi, Delhi</div>
+            <div class="small">"Good quality and value for money." — Priya, Mumbai</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+</div>
+
+  </main>  <!-- Footer -->  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h6>About Patanjali</h6>
+          <p class="small text-muted">Trusted Ayurvedic & natural products — food, medicines, personal care and more.</p>
+          <div class="mt-2">
+            <a href="#" class="me-2">Facebook</a>
+            <a href="#" class="me-2">Instagram</a>
+            <a href="#">YouTube</a>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <h6>Shop</h6>
+          <ul class="list-unstyled small">
+            <li><a href="/category/natural-food-products/2">Food</a></li>
+            <li><a href="/category/ayurvedic-medicine/4">Medicines</a></li>
+            <li><a href="/category/natural-personal-care/8">Personal Care</a></li>
+            <li><a href="/category/herbal-home-care/6">Home Care</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6>Support</h6>
+          <ul class="list-unstyled small">
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/shipping">Shipping & Returns</a></li>
+            <li><a href="/policies">Policies</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6>Newsletter</h6>
+          <p class="small text-muted">Get offers and wellness tips — once a week.</p>
+          <form onsubmit="event.preventDefault();alert('Subscribed: '+document.getElementById('news-email').value);">
+            <div class="input-group">
+              <input id="news-email" type="email" class="form-control form-control-sm" placeholder="Email address" aria-label="Email for newsletter">
+              <button class="btn btn-sm btn-primary" type="submit">Subscribe</button>
+            </div>
+          </form>
+        </div>
+      </div><div class="text-center mt-4 small text-muted">© PatanjaliAyurved.net — Frontend redesign mock. All rights reserved.</div>
+</div>
+
+  </footer>  <!-- Scripts -->  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>  <script>
+    // Initialize Swiper carousel
+    const swiper = new Swiper('.mySwiper', {
+      slidesPerView: 1.2,
+      spaceBetween: 16,
+      loop: true,
+      pagination: { el: '.swiper-pagination', clickable: true },
+      navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+      breakpoints: { 640: { slidesPerView: 2 }, 992: { slidesPerView: 3 } }
+    });
+
+    // Simple cart demo (frontend-only)
+    document.querySelectorAll('.add-cart').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        const el=document.querySelector('.cart-count');
+        el.textContent = String(parseInt(el.textContent||'0') + 1);
+        btn.textContent = 'Added'; btn.disabled = true; setTimeout(()=>{btn.textContent='Add to cart';btn.disabled=false},1500);
+      });
+    });
+
+    // Simulate search (frontend-only)
+    function simulateSearch(){
+      const q = document.getElementById('q')?.value || document.getElementById('q-mobile')?.value;
+      if(!q) return alert('Please enter search term');
+      alert('Search: '+q+' (frontend demo)');
+    }
+
+    // Filter & sort (frontend-only)
+    document.getElementById('apply-filters').addEventListener('click',function(){
+      const cat=document.getElementById('filter-category').value;
+      const min=Number(document.getElementById('min-price').value)||0;
+      const max=Number(document.getElementById('max-price').value)||Number.MAX_SAFE_INTEGER;
+      const products = Array.from(document.querySelectorAll('#product-grid [data-category]'));
+      products.forEach(p=>{
+        const price = Number(p.getAttribute('data-price')) || 0;
+        const category = p.getAttribute('data-category');
+        const matchCat = (cat==='all') || (category===cat);
+        const matchPrice = (price>=min && price<=max);
+        p.parentElement.style.display = (matchCat && matchPrice) ? '' : 'none';
+      });
+    });
+
+    // Performance: defer non-critical images - already using loading="lazy" on images
+  </script></body>
+</html>
